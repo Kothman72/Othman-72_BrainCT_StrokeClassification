@@ -1,0 +1,7 @@
+streamlit>=1.57
+tensorflow>=2.20
+numpy
+pandas
+opencv-python-headless
+kaggle>=2.0
+python-dotenv

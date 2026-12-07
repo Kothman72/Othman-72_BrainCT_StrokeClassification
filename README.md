@@ -57,7 +57,7 @@ Requires Python 3.13 (tested) and a [Kaggle API token](https://www.kaggle.com/se
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirments.txt
+pip install -r requirements.txt
 ```
 
 Copy `.env.example` to `.env` and add your token (`.env` is git-ignored):
@@ -82,6 +82,15 @@ streamlit run app.py
 
 Upload a PNG, JPG, BMP or TIFF brain CT slice to get the predicted class and probabilities.
 
+## Deploy on Streamlit Community Cloud
+
+1. Create the app from this repository with `app.py` as the main file (Python 3.12 or 3.13 in Advanced settings).
+2. In **Advanced settings > Secrets** add your token (the model is not stored in git; the app downloads it on first start):
+
+```toml
+KAGGLE_API_TOKEN = "your_kaggle_api_token_here"
+```
+
 ## Project files
 
 | File | Purpose |
@@ -90,5 +99,5 @@ Upload a PNG, JPG, BMP or TIFF brain CT slice to get the predicted class and pro
 | `download_model.py` | Downloads the trained model from Kaggle using the API token |
 | `app.py` | Streamlit user interface |
 | `.streamlit/config.toml` | App theme |
-| `requirments.txt` | Pinned dependencies |
+| `requirements.txt` | App dependencies (the notebook also uses matplotlib, seaborn and scikit-learn on Kaggle) |
 | `.env.example` | Template for the Kaggle token |

@@ -1,9 +1,14 @@
+import os
+
 import cv2
 import numpy as np
 import pandas as pd
 import streamlit as st
+from dotenv import load_dotenv
 
 from download_model import KERNEL, MODEL_PATH, download_model
+
+load_dotenv()
 
 IMG_SIZE = 128
 CLASSES = ["Bleeding", "Ischemia", "Normal"]
@@ -86,6 +91,14 @@ st.warning(
     "Do not use it for diagnosis or treatment decisions.",
     icon=":material/medical_services:",
 )
+
+if not MODEL_PATH.exists() and os.getenv("KAGGLE_API_TOKEN"):
+    # Deployed apps (e.g. Streamlit Cloud) have no local model, so fetch it once.
+    try:
+        with st.spinner("Downloading the model from Kaggle..."):
+            download_model()
+    except Exception as exc:
+        st.error(str(exc), title="Automatic model download failed")
 
 if not MODEL_PATH.exists():
     st.error(
